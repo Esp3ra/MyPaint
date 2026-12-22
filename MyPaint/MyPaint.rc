@@ -1,0 +1,288 @@
+#include "Resource.h"
+
+#define APSTUDIO_READONLY_SYMBOLS
+#ifndef APSTUDIO_INVOKED
+#include "targetver.h"
+#endif
+#include "afxres.h"
+#include "verrsrc.h"
+
+#undef APSTUDIO_READONLY_SYMBOLS
+
+#if !defined(AFX_RESOURCE_DLL) || defined(AFX_TARG_ENU)
+LANGUAGE LANG_ENGLISH, SUBLANG_ENGLISH_US
+
+#ifdef APSTUDIO_INVOKED
+
+1 TEXTINCLUDE
+BEGIN
+    "Resource.h\0"
+END
+
+2 TEXTINCLUDE
+BEGIN
+    "#ifndef APSTUDIO_INVOKED\r\n"
+    "#include ""targetver.h""\r\n"
+    "#endif\r\n"
+    "#include ""afxres.h""\r\n"
+    "#include ""verrsrc.h""\r\n"
+    "\0"
+END
+
+3 TEXTINCLUDE
+BEGIN
+    "#define _AFX_NO_SPLITTER_RESOURCES\r\n"
+    "#define _AFX_NO_OLE_RESOURCES\r\n"
+    "#define _AFX_NO_TRACKER_RESOURCES\r\n"
+    "#define _AFX_NO_PROPERTY_RESOURCES\r\n"
+    "\r\n"
+    "#if !defined(AFX_RESOURCE_DLL) || defined(AFX_TARG_ENU)\r\n"
+    "LANGUAGE 9, 1\r\n"
+    "#include ""res\\MyPaint.rc2""\r\n"
+    "#include ""afxres.rc""\r\n"
+    "#endif\r\n"
+    "\0"
+END
+
+#endif
+
+#pragma code_page(65001)
+IDD_MYPAINT_DIALOG DIALOGEX 0, 0, 630, 394
+STYLE DS_SETFONT | DS_CENTER | WS_POPUP | WS_CAPTION | WS_SYSMENU | WS_THICKFRAME | WS_MINIMIZEBOX | WS_MAXIMIZEBOX | WS_CLIPCHILDREN
+EXSTYLE WS_EX_APPWINDOW | WS_EX_CONTROLPARENT
+CAPTION "MyPaint"
+FONT 9, "Malgun Gothic", 400, 0, 0x1
+BEGIN
+    PUSHBUTTON      "새로 만들기",IDC_NEW_IMAGE,9,4,68,17
+    PUSHBUTTON      "열기",IDC_OPEN_IMAGE,80,4,46,17
+    PUSHBUTTON      "그림 저장",IDC_SAVE_IMAGE,129,4,60,17
+    CONTROL         "",IDC_FILE_SEPARATOR,"Static",SS_OWNERDRAW,197,6,1,13
+    PUSHBUTTON      "실행 취소",IDC_UNDO,206,4,60,17
+    PUSHBUTTON      "다시 실행",IDC_REDO,269,4,60,17
+    AUTOCHECKBOX    "측정 패널 표시",IDC_MEASURE_PANEL,545,5,76,15
+    CONTROL         "",IDC_FILE_RULE,"Static",SS_OWNERDRAW,0,25,630,1
+    LTEXT           "그리기 도구",IDC_DRAW_LABEL,11,29,110,11,SS_CENTERIMAGE
+    CONTROL         "펜",IDC_PEN,"Button",BS_AUTORADIOBUTTON | BS_PUSHLIKE | WS_GROUP | WS_TABSTOP,10,41,47,18
+    CONTROL         "지우개",IDC_ERASER,"Button",BS_AUTORADIOBUTTON | BS_PUSHLIKE,60,41,56,18
+    CONTROL         "",IDC_DRAW_SEPARATOR,"Static",SS_OWNERDRAW,126,31,1,27
+    LTEXT           "색상 팔레트",IDC_PALETTE_LABEL,138,29,175,11,SS_CENTERIMAGE
+    CONTROL         "먹색",IDC_INK_BLACK,"Button",BS_AUTORADIOBUTTON | BS_PUSHLIKE | WS_GROUP | WS_TABSTOP,136,41,19,18
+    CONTROL         "회색",IDC_INK_GRAY,"Button",BS_AUTORADIOBUTTON | BS_PUSHLIKE,156,41,19,18
+    CONTROL         "흰색",IDC_INK_WHITE,"Button",BS_AUTORADIOBUTTON | BS_PUSHLIKE,176,41,19,18
+    CONTROL         "빨강",IDC_INK_RED,"Button",BS_AUTORADIOBUTTON | BS_PUSHLIKE,196,41,19,18
+    CONTROL         "주황",IDC_INK_ORANGE,"Button",BS_AUTORADIOBUTTON | BS_PUSHLIKE,216,41,19,18
+    CONTROL         "노랑",IDC_INK_YELLOW,"Button",BS_AUTORADIOBUTTON | BS_PUSHLIKE,236,41,19,18
+    CONTROL         "초록",IDC_INK_GREEN,"Button",BS_AUTORADIOBUTTON | BS_PUSHLIKE,256,41,19,18
+    CONTROL         "파랑",IDC_INK_BLUE,"Button",BS_AUTORADIOBUTTON | BS_PUSHLIKE,276,41,19,18
+    CONTROL         "보라",IDC_INK_PURPLE,"Button",BS_AUTORADIOBUTTON | BS_PUSHLIKE,296,41,19,18
+    LTEXT           "현재 색상",IDC_COLOR_LABEL,326,29,124,11,SS_CENTERIMAGE
+    CONTROL         "",IDC_COLOR_SAMPLE,"Static",SS_OWNERDRAW,326,43,16,14
+    LTEXT           "",IDC_COLOR_VALUE,346,41,44,18,SS_CENTERIMAGE | SS_NOPREFIX
+    PUSHBUTTON      "색상 선택",IDC_CUSTOM_COLOR,393,41,62,18,WS_GROUP
+    CONTROL         "",IDC_WIDTH_SEPARATOR,"Static",SS_OWNERDRAW,465,31,1,27
+    LTEXT           "굵기",IDC_WIDTH_LABEL,477,29,50,11,SS_CENTERIMAGE
+    CONTROL         "",IDC_WIDTH,"msctls_trackbar32",TBS_HORZ | TBS_NOTICKS | WS_TABSTOP,474,46,108,15
+    CTEXT           "5 px",IDC_WIDTH_VALUE,585,41,35,18,SS_CENTERIMAGE
+    CONTROL         "",IDC_TOOL_RULE,"Static",SS_OWNERDRAW,0,63,630,1
+    CONTROL         "",IDC_CANVAS,"Static",SS_NOTIFY | WS_TABSTOP,0,64,474,304
+    CONTROL         "",IDC_MEASURE_AREA,"Static",SS_WHITERECT | NOT WS_VISIBLE,474,64,156,304
+    CONTROL         "",IDC_STATUS_RULE,"Static",SS_OWNERDRAW,0,368,630,1
+    LTEXT           "펜",IDC_STATUS_TOOL,11,373,48,17,SS_CENTERIMAGE | SS_NOPREFIX
+    CONTROL         "",IDC_STATUS_SEPARATOR,"Static",SS_OWNERDRAW,62,375,1,13
+    LTEXT           "",IDC_STATUS,73,373,310,17,SS_CENTERIMAGE | SS_NOPREFIX | SS_ENDELLIPSIS
+    PUSHBUTTON      "화면 맞춤",IDC_FIT,390,373,60,17
+    PUSHBUTTON      "원본 100%",IDC_ACTUAL,454,373,54,17
+    CONTROL         "",IDC_ZOOM_SEPARATOR,"Static",SS_OWNERDRAW,516,375,1,13
+    PUSHBUTTON      "−",IDC_ZOOM_OUT,525,373,23,17
+    CTEXT           "100%",IDC_ZOOM_VALUE,549,373,47,17,SS_CENTERIMAGE
+    PUSHBUTTON      "+",IDC_ZOOM_IN,597,373,23,17
+END
+
+IDD_MEASURE_PANEL DIALOGEX 0, 0, 156, 304
+STYLE DS_SETFONT | DS_CONTROL | WS_CHILD
+EXSTYLE WS_EX_CONTROLPARENT
+FONT 9, "Malgun Gothic", 400, 0, 0x1
+BEGIN
+    LTEXT           "거리 측정",IDC_MEASURE_TITLE,10,3,136,16,SS_CENTERIMAGE
+    CONTROL         "",IDC_TITLE_RULE,"Static",SS_OWNERDRAW,10,22,136,1
+    CTEXT           "01",IDC_STEP_REFERENCE,9,26,14,12,SS_CENTERIMAGE
+    LTEXT           "기준 설정",IDC_REFERENCE_TITLE,27,26,119,12,SS_CENTERIMAGE
+    CONTROL         "기준 두 점 지정",IDC_PICK_REFERENCE,"Button",BS_AUTOCHECKBOX | BS_PUSHLIKE | WS_TABSTOP,10,40,136,17
+    LTEXT           "실제 길이",IDC_STATIC,10,60,37,15,SS_CENTERIMAGE
+    EDITTEXT        IDC_REFERENCE_MM,49,62,44,11,ES_AUTOHSCROLL | ES_RIGHT
+    LTEXT           "mm",IDC_STATIC,96,60,15,15,SS_CENTERIMAGE
+    PUSHBUTTON      "적용",IDC_APPLY_REFERENCE,114,60,32,15
+    LTEXT           "기준선 미설정",IDC_SCALE_INFO,10,77,136,11,SS_CENTERIMAGE | SS_NOPREFIX | SS_ENDELLIPSIS
+    CONTROL         "",IDC_CONDITION_RULE,"Static",SS_OWNERDRAW,10,91,136,1
+    CTEXT           "02",IDC_STEP_CONDITION,9,95,14,12,SS_CENTERIMAGE
+    LTEXT           "판정 조건",IDC_CONDITION_TITLE,27,95,46,12,SS_CENTERIMAGE
+    AUTOCHECKBOX    "PASS/FAIL 사용",IDC_USE_INSPECTION,75,95,71,12
+    LTEXT           "목표 치수",IDC_STATIC,10,110,49,15,SS_CENTERIMAGE
+    EDITTEXT        IDC_TARGET_MM,63,112,62,11,ES_AUTOHSCROLL | ES_RIGHT
+    LTEXT           "mm",IDC_STATIC,130,110,16,15,SS_CENTERIMAGE
+    LTEXT           "허용오차 ±",IDC_STATIC,10,128,49,15,SS_CENTERIMAGE
+    EDITTEXT        IDC_TOLERANCE_MM,63,130,62,11,ES_AUTOHSCROLL | ES_RIGHT
+    LTEXT           "mm",IDC_STATIC,130,128,16,15,SS_CENTERIMAGE
+    CONTROL         "거리 측정",IDC_START_MEASURE,"Button",BS_AUTOCHECKBOX | BS_PUSHLIKE | WS_TABSTOP,10,148,136,18
+    CTEXT           "03",IDC_STEP_RESULTS,9,172,14,12,SS_CENTERIMAGE
+    LTEXT           "측정 결과",IDC_RESULTS_TITLE,27,172,119,12,SS_CENTERIMAGE
+    CONTROL         "",IDC_RESULTS,"SysListView32",LVS_REPORT | LVS_SINGLESEL | LVS_SHOWSELALWAYS | LVS_NOSORTHEADER | LVS_OWNERDATA | WS_BORDER | WS_TABSTOP,10,187,136,55
+    LTEXT           "총 0개",IDC_RESULT_SUMMARY,10,244,40,12,SS_CENTERIMAGE | SS_ENDELLIPSIS
+    CTEXT           "PASS 0",IDC_PASS_COUNT,51,244,47,12,SS_CENTERIMAGE | SS_ENDELLIPSIS
+    RTEXT           "FAIL 0",IDC_FAIL_COUNT,99,244,47,12,SS_CENTERIMAGE | SS_ENDELLIPSIS
+    PUSHBUTTON      "선택 삭제",IDC_DELETE_RESULT,10,259,66,17
+    PUSHBUTTON      "전체 초기화",IDC_RESET_MEASURES,80,259,66,17
+    PUSHBUTTON      "측정 이미지 저장",IDC_EXPORT_MEASURES,10,280,136,18
+END
+
+#ifdef APSTUDIO_INVOKED
+GUIDELINES DESIGNINFO
+BEGIN
+    IDD_MYPAINT_DIALOG, DIALOG
+    BEGIN
+        LEFTMARGIN, 10
+        RIGHTMARGIN, 620
+        TOPMARGIN, 4
+        BOTTOMMARGIN, 390
+    END
+
+    IDD_MEASURE_PANEL, DIALOG
+    BEGIN
+        LEFTMARGIN, 10
+        RIGHTMARGIN, 146
+        TOPMARGIN, 3
+        BOTTOMMARGIN, 298
+    END
+END
+#endif
+
+// AFX_DIALOG_LAYOUT
+IDD_MYPAINT_DIALOG AFX_DIALOG_LAYOUT
+BEGIN
+    0,
+    0, 0, 0, 0,
+    0, 0, 0, 0,
+    0, 0, 0, 0,
+    0, 0, 0, 0,
+    0, 0, 0, 0,
+    0, 0, 0, 0,
+    100, 0, 0, 0,
+    0, 0, 100, 0,
+    0, 0, 0, 0,
+    0, 0, 0, 0,
+    0, 0, 0, 0,
+    0, 0, 0, 0,
+    0, 0, 0, 0,
+    0, 0, 0, 0,
+    0, 0, 0, 0,
+    0, 0, 0, 0,
+    0, 0, 0, 0,
+    0, 0, 0, 0,
+    0, 0, 0, 0,
+    0, 0, 0, 0,
+    0, 0, 0, 0,
+    0, 0, 0, 0,
+    0, 0, 0, 0,
+    0, 0, 0, 0,
+    0, 0, 0, 0,
+    0, 0, 0, 0,
+    0, 0, 0, 0,
+    0, 0, 0, 0,
+    0, 0, 100, 0,
+    100, 0, 0, 0,
+    0, 0, 100, 0,
+    0, 0, 100, 100,
+    100, 0, 0, 100,
+    0, 100, 100, 0,
+    0, 100, 0, 0,
+    0, 100, 0, 0,
+    0, 100, 100, 0,
+    100, 100, 0, 0,
+    100, 100, 0, 0,
+    100, 100, 0, 0,
+    100, 100, 0, 0,
+    100, 100, 0, 0,
+    100, 100, 0, 0
+END
+
+IDD_MEASURE_PANEL AFX_DIALOG_LAYOUT
+BEGIN
+    0,
+    0, 0, 0, 0,
+    0, 0, 0, 0,
+    0, 0, 0, 0,
+    0, 0, 0, 0,
+    0, 0, 0, 0,
+    0, 0, 0, 0,
+    0, 0, 0, 0,
+    0, 0, 0, 0,
+    0, 0, 0, 0,
+    0, 0, 0, 0,
+    0, 0, 0, 0,
+    0, 0, 0, 0,
+    0, 0, 0, 0,
+    0, 0, 0, 0,
+    0, 0, 0, 0,
+    0, 0, 0, 0,
+    0, 0, 0, 0,
+    0, 0, 0, 0,
+    0, 0, 0, 0,
+    0, 0, 0, 0,
+    0, 0, 0, 0,
+    0, 0, 0, 0,
+    0, 0, 0, 0,
+    0, 0, 0, 100,
+    0, 100, 0, 0,
+    0, 100, 0, 0,
+    0, 100, 0, 0,
+    0, 100, 0, 0,
+    0, 100, 0, 0,
+    0, 100, 0, 0
+END
+
+VS_VERSION_INFO VERSIONINFO
+ FILEVERSION 1,0,0,1
+ PRODUCTVERSION 1,0,0,1
+ FILEFLAGSMASK 0x3fL
+#ifdef _DEBUG
+ FILEFLAGS 0x1L
+#else
+ FILEFLAGS 0x0L
+#endif
+ FILEOS 0x40004L
+ FILETYPE 0x1L
+ FILESUBTYPE 0x0L
+BEGIN
+    BLOCK "StringFileInfo"
+    BEGIN
+        BLOCK "040904B0"
+        BEGIN
+            VALUE "FileDescription", "MyPaint"
+            VALUE "FileVersion", "1.0.0.1"
+            VALUE "InternalName", "MyPaint.exe"
+            VALUE "OriginalFilename", "MyPaint.exe"
+            VALUE "ProductName", "MyPaint"
+            VALUE "ProductVersion", "1.0.0.1"
+        END
+    END
+    BLOCK "VarFileInfo"
+    BEGIN
+        VALUE "Translation", 0x409, 1200
+    END
+END
+
+#endif
+
+#ifndef APSTUDIO_INVOKED
+#define _AFX_NO_SPLITTER_RESOURCES
+#define _AFX_NO_OLE_RESOURCES
+#define _AFX_NO_TRACKER_RESOURCES
+#define _AFX_NO_PROPERTY_RESOURCES
+
+#if !defined(AFX_RESOURCE_DLL) || defined(AFX_TARG_ENU)
+LANGUAGE 9, 1
+#include "res\\MyPaint.rc2"
+#include "afxres.rc"
+#endif
+
+#endif
